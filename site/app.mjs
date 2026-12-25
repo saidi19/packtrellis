@@ -48,7 +48,7 @@ function graph(result){
  const width=groups.length*218-28,height=rows*78+(cycles.length?90:16)
  const g=svg('svg',{width,height,viewBox:'0 0 '+width+' '+height,role:'img','aria-label':'Dependency graph. Arrows point from a required package to its consumer.'})
  const marker=svg('marker',{id:'tip',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto'})
- marker.append(svg('path',{d:'M0 0L6 3L0 6Z',fill:'#8973f7'}))
+ marker.append(svg('path',{d:'M0 0L6 3L0 6Z',fill:'var(--accent)'}))
  g.append(marker)
  groups.forEach((layer,i)=>layer.forEach((name,j)=>positions.set(name,[12+i*218,(rows-layer.length)*39+j*78+height/2-rows*39+39])))
  const seen=new Set()
@@ -62,7 +62,7 @@ function graph(result){
      const rail=a<=x?height-8:7
      d='M'+(x+110)+' '+(y+(a<=x?26:-26))+' V'+rail+' H'+(a+50)+' V'+(b+(a<=x?28:-28))
    }
-   g.append(svg('path',{d,stroke:'#8973f7','stroke-width':2,fill:'none','marker-end':'url(#tip)'}))
+   g.append(svg('path',{d,stroke:'var(--accent)','stroke-width':2,fill:'none','marker-end':'url(#tip)'}))
  }
  for(const {name,version} of packages){
    const [x,y]=positions.get(name)
@@ -179,7 +179,7 @@ async function inspect(files,sample){
 }
 if(output){
  const drop=$('#drop'),input=$('#files')
- $('#browse').onclick=()=>input.click()
+ $('#choose').onclick=$('#browse').onclick=()=>input.click()
  input.onchange=()=>{if(input.files.length)inspect([...input.files]); input.value=''}
  for(const b of document.querySelectorAll('[data-sample]'))b.onclick=()=>inspect([],b)
  window.ondragover=e=>e.preventDefault()

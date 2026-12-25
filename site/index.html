@@ -1,35 +1,51 @@
-<main>
-<div class="glow"><section class="wrap hero">
-<div class="intro">
-<a class="version" href="https://github.com/saidi19/packtrellis/releases/tag/v0.1.0-beta.1"><i></i> v0.1.0-beta.1 <svg><use href="#ext"/></svg></a>
-<h1>Publish packages<br>in the <em>right order.</em></h1>
-<p>Check npm tarballs, catch broken workspace references, and see which packages to publish first.</p>
-<div class="actions"><a class="button primary" href="#playground">Open playground <svg><use href="#arrow"/></svg></a><a class="button" href="docs.html"><svg><use href="#book"/></svg> Read docs</a></div>
-<button class="install" data-copy="npm install -g packtrellis@beta" aria-label="Copy npm install command"><b>$</b> npm install -g packtrellis@beta <svg><use href="#copy"/></svg></button>
-</div>
-<img class="art" width="580" height="425" src="diagram.svg" alt="A sample app depends on UI and core packages.">
-</section></div>
-<section class="wrap" id="playground">
-<div class="section-head"><h2>Playground</h2><span class="local"><svg><use href="#lock"/></svg> Files stay in your browser</span></div>
-<div class="panel">
-<div id="drop">
-<div class="cloud"><svg><use href="#upload"/></svg></div>
-<h3>Drop your .tgz files here</h3>
-<p>Up to 20 packages · 50 MiB each</p>
-<button class="button" id="browse">Browse files</button><input hidden type="file" id="files" multiple accept=".tgz">
-</div>
-<div class="examples"><h3>Try an example</h3>
-<button data-sample="core ui icons app"><span class="icon green"><svg><use href="#ok"/></svg></span>Ready to publish<svg><use href="#arrow"/></svg></button>
-<button data-sample="core leak"><span class="icon orange"><svg><use href="#warn"/></svg></span>Workspace leak<svg><use href="#arrow"/></svg></button>
-<button data-sample="alpha bravo"><span class="icon purple"><svg><use href="#cycle"/></svg></span>Circular dependency<svg><use href="#arrow"/></svg></button>
-</div></div>
-<p id="message" role="status"></p>
-<section id="results" hidden tabindex="-1"></section>
-</section>
-<section class="wrap more">
-<h2>Use PackTrellis in your workflow</h2>
-<div class="paths">
-<a href="docs.html#cli"><strong>Command line <svg><use href="#arrow"/></svg></strong>Run a check on your packed files locally.</a>
-<a href="docs.html#action"><strong>GitHub Action <svg><use href="#arrow"/></svg></strong>Check the release before your publish step.</a>
-<a href="docs.html#registry"><strong>Registry checks <svg><use href="#arrow"/></svg></strong>Verify public dependencies with retries.</a>
-</div></section></main>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">npm release planner</p>
+      <h1>Publish packages<br>in the right order<span>.</span></h1>
+      <p>Check npm tarballs, catch broken workspace references, and see which packages to publish first.</p>
+    </div>
+    <img width="360" height="236" src="diagram.svg" alt="One package depends on two others.">
+  </section>
+
+  <section id="playground" aria-labelledby="input-label">
+    <div class="panel" id="drop">
+      <h2 id="input-label">npm package archives</h2>
+      <div class="picker">
+        <button class="field" id="choose" aria-describedby="limits"><svg><use href="#upload"/></svg>Drop your .tgz files here</button>
+        <button class="button" id="browse">Browse files <svg><use href="#arrow"/></svg></button>
+        <input hidden type="file" id="files" multiple accept=".tgz">
+      </div>
+      <div class="options">
+        <div class="examples" role="group" aria-label="Try an example">
+          <span>Try</span>
+          <button data-sample="core ui icons app">Ready to publish</button>
+          <button data-sample="core leak">Workspace leak</button>
+          <button data-sample="alpha bravo">Circular dependency</button>
+        </div>
+        <span id="limits">Up to 20 packages · 50 MiB each</span>
+      </div>
+      <p class="local"><svg><use href="#lock"/></svg>Files stay in your browser. No uploads or registry lookups.</p>
+    </div>
+    <p id="message" role="status"></p>
+    <section id="results" hidden tabindex="-1"></section>
+  </section>
+
+  <section id="guide">
+    <h2>How it works</h2>
+    <div class="steps">
+      <section><span>01</span><h3>Read the archives</h3><p>PackTrellis reads <code>package.json</code> inside each tarball without running package scripts.</p></section>
+      <section><span>02</span><h3>Check dependencies</h3><p>Spot workspace references, incompatible versions and cycles between packages.</p></section>
+      <section><span>03</span><h3>Plan the release</h3><p>See which packages to publish first and which can go together. Nothing is published for you.</p></section>
+    </div>
+  </section>
+  <section class="tools">
+    <h2>Use PackTrellis in your workflow</h2>
+    <div class="links">
+      <button class="install" data-copy="npm install -g packtrellis@beta" aria-label="Copy npm install command"><b>$</b> npm install -g packtrellis@beta <svg><use href="#copy"/></svg></button>
+      <a href="docs.html#cli">Command line</a>
+      <a href="docs.html#action">GitHub Action</a>
+      <a href="docs.html#registry">Registry checks</a>
+    </div>
+  </section>
+</main>
