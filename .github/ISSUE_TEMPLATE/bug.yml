@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with a package check.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security reports, use [private reporting](https://github.com/saidi19/packtrellis/security/advisories/new).
+        Use synthetic examples. Remove private names, tokens and internal URLs.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options: [CLI, GitHub Action, Browser playground, Documentation]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PackTrellis version and environment
+      description: Include the OS and Node version, Action ref or browser where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example with fake package names. Mention offline or registry mode.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the status, exit code or error text after removing sensitive details.
+    validations:
+      required: true

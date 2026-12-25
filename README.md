@@ -108,3 +108,9 @@ npm test
 Commit the rebuilt `dist/` files with source changes. CI checks the bundles, installs the packed CLI and exercises the Action with local packages.
 
 [MIT license](LICENSE) · [Bundled dependency notices](dist/NOTICE.txt)
+
+## Contributing and security
+
+See the [contribution guide](CONTRIBUTING.md) for local setup, tests and pull requests.
+Use [issue forms](https://github.com/saidi19/packtrellis/issues/new/choose) for bugs or feature requests.
+For vulnerabilities, follow the [private reporting instructions](SECURITY.md).
