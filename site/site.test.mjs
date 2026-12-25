@@ -37,7 +37,7 @@ test('playground rejects invalid files, duplicates and oversized archives',async
  assert.match((await inspect(new File(['file'],'text.txt'))).error,/tgz/)
 })
 test('local pages link to built content and use relative paths',()=>{
- for(const name of ['index.html','docs.html']){
+ for(const name of fs.readdirSync('_site').filter(n=>n.endsWith('.html'))){
   const page=fs.readFileSync('_site/'+name,'utf8')
   for(const [,ref] of page.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(ref.startsWith('https://'))continue
@@ -49,3 +49,29 @@ test('local pages link to built content and use relative paths',()=>{
   }
  }
 })
+test('version example compares the real packed version to the requested range',async()=>{
+ const result=await inspect('core','next')
+ assert.equal(result.checks[0].status,'batch-mismatch')
+ assert.equal(result.checks[0].spec,'^2')
+})
+
+test('each guide is discoverable with its own title, description and canonical URL', () => {
+  const read = name => fs.readFileSync('_site/' + name, 'utf8');
+  const sitemap = read('sitemap.xml');
+  const titles = new Set(), descriptions = new Set();
+  const pages = ['index', 'docs', 'workspace-protocol', 'publish-order', 'version-mismatch'];
+  assert.equal(sitemap.match(/<loc>/g).length, pages.length);
+  for (const page of pages) {
+    const body = read(page + '.html');
+    const url = 'https://saidi19.github.io/packtrellis/' + (page === 'index' ? '' : page + '.html');
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+    assert.ok(body.includes('rel="canonical" href="' + url + '"'));
+    assert.ok(body.includes('property="og:url" content="' + url + '"'));
+    assert.ok(read('index.html').includes('href="' + (page === 'index' ? './' : page + '.html') + '"'));
+    assert.doesNotMatch(body, /@(url|description|title|body)\b/);
+    titles.add(body.match(/<title>([^<]+)</)[1]);
+    descriptions.add(body.match(/name="description" content="([^"]+)"/)[1]);
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(descriptions.size, pages.length);
+});

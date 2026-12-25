@@ -27,5 +27,22 @@
   "files": [
     "dist",
     "assets/packtrellis.png"
+  ],
+  "homepage": "https://saidi19.github.io/packtrellis/",
+  "bugs": {
+    "url": "https://github.com/saidi19/packtrellis/issues"
+  },
+  "keywords": [
+    "npm",
+    "nodejs",
+    "monorepo",
+    "workspaces",
+    "tarball",
+    "semver",
+    "dependency-graph",
+    "publish-order",
+    "package-json",
+    "github-actions",
+    "cli"
   ]
 }

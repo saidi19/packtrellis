@@ -1,0 +1,16 @@
+<main class="wrap docs">
+<aside><strong>Release guides</strong><a href="./#troubleshooting">All guides</a><a href="docs.html#registry">Registry checks</a></aside>
+<article>
+<h1>Why does the local version fail the dependency check?</h1>
+<p>The sample package <code>@demo/next</code> requires <code>@demo/core@^2</code>. The only core archive in the batch contains version <code>1.0.0</code>. Publishing it first cannot satisfy that requirement.</p>
+<p><a href="./#mismatch">Run the version mismatch example →</a></p>
+<h2>Read both manifests</h2>
+<p>Replace the sample filenames with your own. Check the name and version inside the dependency archive, then read the range in the consumer.</p>
+<pre>tar -xOf core.tgz package/package.json
+tar -xOf next.tgz package/package.json</pre>
+<p><code>batch-mismatch</code> means a package with this name was supplied but its version is outside the range. <code>unchecked</code> means the offline check lacks evidence. Neither result tells you which versions exist on npm.</p>
+<h2>Check the intended release</h2>
+<p>If the consumer requires the 2.x API, replace the core archive with a compatible one, such as 2.0.0. Only change the range if you have verified compatibility. Repack the consumer after any edit.</p>
+<pre>packtrellis --strict core-2.0.0.tgz next.tgz</pre>
+<p>With just these two packages and no other dependencies, expect core before next. If core is already public, see <a href="docs.html#registry">how to check an allowed registry dependency</a>.</p>
+</article></main>

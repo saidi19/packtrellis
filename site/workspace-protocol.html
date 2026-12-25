@@ -1,0 +1,16 @@
+<main class="wrap docs">
+<aside><strong>Release guides</strong><a href="./#troubleshooting">All guides</a><a href="docs.html#cli">CLI reference</a></aside>
+<article>
+<h1>Why is workspace:* still in my npm tarball?</h1>
+<p>An installer can report <code>EUNSUPPORTEDPROTOCOL</code> when it encounters a dependency such as <code>"@demo/core": "workspace:*"</code>. A local workspace can resolve that reference even when a consumer outside the repository cannot.</p>
+<p><a href="./#workspace">Run the workspace leak example →</a></p>
+<h2>Check the file that will ship</h2>
+<p>Inspect the final archive from your release job. Substitute its filename for <code>leak.tgz</code>. With the <a href="docs.html#start">CLI installed</a>, run these commands in the directory containing the file.</p>
+<pre>tar -xOf leak.tgz package/package.json
+packtrellis --strict leak.tgz</pre>
+<p>In the example, the packed <code>dependencies</code> entry still contains <code>workspace:*</code>. If the archive has a normal version range, look at the package named by the installer and check its archive too. The error may come from a different package.</p>
+<h2>Repack and verify</h2>
+<p>Use the release tool that rewrites workspace references during packing, or set a compatible release range in the manifest you ship. For example, use <code>^1.0.0</code> only if the library supports core 1.x. Keep the workspace reference in source if your packer handles it correctly.</p>
+<p>Inspect the regenerated file, include the matching core archive and rerun the check. Test installation in a clean consumer before publishing.</p>
+<p>Related guide · <a href="version-mismatch.html">Compare the required and packed versions</a></p>
+</article></main>

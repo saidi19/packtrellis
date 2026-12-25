@@ -19,9 +19,10 @@
       <div class="options">
         <div class="examples" role="group" aria-label="Try an example">
           <span>Try</span>
-          <button data-sample="core ui icons app">Ready to publish</button>
-          <button data-sample="core leak">Workspace leak</button>
-          <button data-sample="alpha bravo">Circular dependency</button>
+          <button id="order" data-sample="core ui icons app">Ready to publish</button>
+          <button id="workspace" data-sample="core leak">Workspace leak</button>
+          <button id="cycle" data-sample="alpha bravo">Circular dependency</button>
+          <button id="mismatch" data-sample="core next">Version mismatch</button>
         </div>
         <span id="limits">Up to 20 packages · 50 MiB each</span>
       </div>
@@ -37,6 +38,14 @@
       <section><span>01</span><h3>Read the archives</h3><p>PackTrellis reads <code>package.json</code> inside each tarball without running package scripts.</p></section>
       <section><span>02</span><h3>Check dependencies</h3><p>Spot workspace references, incompatible versions and cycles between packages.</p></section>
       <section><span>03</span><h3>Plan the release</h3><p>See which packages to publish first and which can go together. Nothing is published for you.</p></section>
+    </div>
+  </section>
+  <section class="tools" id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <div class="guide-links">
+      <a href="workspace-protocol.html">Why is workspace:* still in my npm tarball?</a>
+      <a href="publish-order.html">Which package should I publish first?</a>
+      <a href="version-mismatch.html">Why does the local version fail the dependency check?</a>
     </div>
   </section>
   <section class="tools">

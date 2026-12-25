@@ -15,6 +15,8 @@ PackTrellis reads the actual `.tgz` files you plan to ship. It checks direct dep
 
 [Playground](https://saidi19.github.io/packtrellis/#playground) · [Docs](https://saidi19.github.io/packtrellis/docs.html) · [npm](https://www.npmjs.com/package/packtrellis) · [GitHub Marketplace](https://github.com/marketplace/actions/packtrellis)
 
+Release guides · [Workspace references in tarballs](https://saidi19.github.io/packtrellis/workspace-protocol.html) · [Publish order and cycles](https://saidi19.github.io/packtrellis/publish-order.html) · [Version mismatches](https://saidi19.github.io/packtrellis/version-mismatch.html)
+
 ## Quick start
 
 Use Node.js 22 or newer. Install the beta from npm, or try the [browser playground](https://saidi19.github.io/packtrellis/#playground) without uploading your files.

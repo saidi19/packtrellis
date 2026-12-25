@@ -137,7 +137,7 @@ article button:hover{background:#a7340a;color:#fff}
  .examples{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}
  .examples span{display:none}
  .examples button{font-size:12px;padding:7px 4px}
- .examples button:last-child{grid-column:1/-1}
+
  .install{font-size:clamp(10px,3.25vw,13px);gap:6px;padding:10px}
  .links{gap:12px;font-size:12px}
 }
@@ -145,3 +145,7 @@ article button:hover{background:#a7340a;color:#fff}
  .hero img{display:none}h1{font-size:9.5vw}.git svg{display:none}
  .end{gap:4px}.brand{font-size:17px}.bar{gap:6px}
 }
+.guide-links{margin-top:20px;border-top:1px solid var(--line)}
+.guide-links a{display:flex;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:550;line-height:1.45}
+.guide-links a::after{content:"→";color:var(--link,#b4370a)}
+.help-link{display:inline-block;margin:8px 16px 8px 0;color:var(--link,#b4370a);font-weight:550;text-decoration:underline;text-underline-offset:4px}

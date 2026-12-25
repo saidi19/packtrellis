@@ -99,6 +99,10 @@ function show(result){
  title.append(' ',node('span',status,'badge '+status))
  line.append(title,clear)
  output.append(line,node('p',packages.length+' package'+(packages.length===1?'':'s')+' · '+checks.length+' direct '+(checks.length===1?'dependency':'dependencies')+' · Offline check'))
+ const guides=new Map()
+ if(cycles.length)guides.set('publish-order','Trace the cycle')
+ if(checks.some(c=>c.status==='workspace-leak'))guides.set('workspace-protocol','Check the packed manifest')
+ if(checks.some(c=>c.status==='batch-mismatch'))guides.set('version-mismatch','Compare versions')
  const issues=checks.filter(c=>c.status!=='batch')
  for(const cycle of cycles)output.append(node('p','Cycle: '+cycle.join(' → ')+'. Break the circular dependency or check for a compatible published version with the CLI.','issue'))
  if(issues.length)output.append(node('h4','What to check'))
@@ -106,6 +110,11 @@ function show(result){
    const item=node('div',null,'issue')
    item.append(node('strong',c.from+' → '+c.name+' ('+c.spec+')'),node('p',advice[c.status]))
    output.append(item)
+ }
+ for(const [page,label] of guides){
+   const link=node('a',label+' →','help-link')
+   link.href=page+'.html'
+   output.append(link)
  }
  if(stages.length){
    output.append(node('h4',status==='ready'?'Publish order':'Provisional order · resolve issues first'))
@@ -182,6 +191,13 @@ if(output){
  $('#choose').onclick=$('#browse').onclick=()=>input.click()
  input.onchange=()=>{if(input.files.length)inspect([...input.files]); input.value=''}
  for(const b of document.querySelectorAll('[data-sample]'))b.onclick=()=>inspect([],b)
+ // Only known sample buttons can supply archive names.
+ const runExample=()=>{
+   const sample=document.getElementById(location.hash.slice(1))
+   if(sample?.hasAttribute('data-sample'))inspect([],sample)
+ }
+ window.addEventListener('hashchange',runExample)
+ runExample()
  window.ondragover=e=>e.preventDefault()
  window.ondrop=e=>e.preventDefault()
  drop.ondragover=e=>{e.preventDefault(); drop.classList.add('over')}

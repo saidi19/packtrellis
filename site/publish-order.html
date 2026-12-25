@@ -1,0 +1,16 @@
+<main class="wrap docs">
+<aside><strong>Release guides</strong><a href="./#troubleshooting">All guides</a><a href="docs.html#results-guide">Reading results</a></aside>
+<article>
+<h1>Which npm package should I publish first?</h1>
+<p>Start with the packages that have no unmet dependencies in the batch. In the sample, the app needs UI and icons. Both need core. The arrows point from each dependency to the package that uses it.</p>
+<p><a href="./#order">Run the four-package example →</a></p>
+<h2>Read the release stages</h2>
+<p>With the <a href="docs.html#start">CLI installed</a>, pass the actual tarballs in any order. Replace these sample filenames with your own.</p>
+<pre>packtrellis --strict --json app.tgz icons.tgz ui.tgz core.tgz</pre>
+<p>Look at <code>stages</code> in the JSON. For this batch the order is:</p>
+<ol><li>Publish <strong>core</strong> and verify that consumers can resolve its version.</li><li>Publish <strong>UI and icons</strong> in either order. Check that both versions are available.</li><li>Test a clean install of the <strong>app</strong> before releasing it.</li></ol>
+<h2>What if there is a cycle?</h2>
+<p><a href="./#cycle">Run the circular dependency example →</a></p>
+<p>Alpha needs Bravo, and Bravo needs Alpha. With both supplied as local dependencies, <code>order</code> is null. Move shared code to an independent package, or verify that an existing published version already satisfies one side of the cycle. Repack and rerun the check after changing the dependency graph.</p>
+<p>Only required direct dependencies are checked. Review peers, optional dependencies and installation scripts separately.</p>
+</article></main>
