@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {check,manifest} from './check.mjs'
+import {check,lookup,manifest} from './check.mjs'
 import {create} from 'tar'
 import {mkdtempSync,writeFileSync,mkdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -10,6 +10,23 @@ const root=pkg('root',{lib:'^1.0.0'})
 const lib=pkg('lib')
 const at='2025-01-01T00:00:00Z'
 const future=new Map([['lib',{'1.0.0':'2025-01-01T00:00:20Z'}]])
+test('registry lookup keeps each package name in one URL segment',async t=>{
+ const fetchMock=t.mock.method(globalThis,'fetch',async url=>{
+   const name=decodeURIComponent(new URL(url).pathname.slice(1))
+   return Response.json({name,versions:{'1.0.0':{}},time:{'1.0.0':at}})
+ })
+ for(const name of ['lib','@demo/core']) {
+   assert.deepEqual(await lookup(name),{'1.0.0':at})
+ }
+ assert.deepEqual(fetchMock.mock.calls.map(call=>call.arguments[0]),[
+   'https://registry.npmjs.org/lib','https://registry.npmjs.org/@demo%2fcore'
+ ])
+})
+test('registry lookup rejects extra path segments before fetching',async t=>{
+ const fetchMock=t.mock.method(globalThis,'fetch',()=>assert.fail('unexpected request'))
+ await assert.rejects(lookup('@demo/core/extra'),/Invalid registry name/)
+ assert.equal(fetchMock.mock.callCount(),0)
+})
 test('topologically sorts a chain',()=>{
  assert.deepEqual(check([root,pkg('lib',{base:'1.x'}),pkg('base')]).order,['base','lib','root'])
 })

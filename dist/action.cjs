@@ -3286,7 +3286,7 @@ function check(packages, history = /* @__PURE__ */ new Map(), at2 = (/* @__PURE_
 async function lookup(name) {
   if (!/^(?:@[a-z0-9._-]+\/)?[a-z0-9_-][a-z0-9._-]*$/i.test(name)) throw Error("Invalid registry name");
   const response = await fetch(
-    "https://registry.npmjs.org/" + name.replace("/", "%2f"),
+    "https://registry.npmjs.org/" + name.replaceAll("/", "%2f"),
     { redirect: "error", signal: AbortSignal.timeout(45e3) }
   );
   if (!response.ok) throw Error(name + " HTTP " + response.status);
