@@ -13,16 +13,18 @@ Your app depends on a library in the same workspace. Local tests pass, but the p
 
 PackTrellis reads the actual `.tgz` files you plan to ship. It checks direct dependencies, follows npm aliases and groups packages into publication stages. It works offline by default and never publishes anything.
 
-[Quick start](#quick-start) · [GitHub Action](#github-action) · [Registry checks](#registry-checks) · [Limits](#limits)
+[Playground](https://saidi19.github.io/packtrellis/#playground) · [Docs](https://saidi19.github.io/packtrellis/docs.html) · [npm](https://www.npmjs.com/package/packtrellis) · [GitHub Marketplace](https://github.com/marketplace/actions/packtrellis)
 
 ## Quick start
 
-Use Node.js 22 or newer. Install the CLI from the GitHub release asset.
+Use Node.js 22 or newer. Install the beta from npm, or try the [browser playground](https://saidi19.github.io/packtrellis/#playground) without uploading your files.
 
 ```sh
-npm install -g --ignore-scripts https://github.com/saidi19/packtrellis/releases/download/v0.1.0-beta.1/packtrellis-0.1.0-beta.1.tgz
+npm install -g packtrellis@beta
 packtrellis --help
 ```
+
+A standalone [GitHub release archive](https://github.com/saidi19/packtrellis/releases/download/v0.1.0-beta.1/packtrellis-0.1.0-beta.1.tgz) is also available.
 
 Try a small release in an empty directory with a POSIX shell. Here `app` uses the name `local` for `lib`.
 
@@ -99,6 +101,7 @@ A ready plan does not guarantee installation, linking or runtime compatibility. 
 ```sh
 npm ci --ignore-scripts
 npm run build
+npm run build:site
 npm test
 ```
 

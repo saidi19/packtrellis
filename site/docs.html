@@ -1,0 +1,68 @@
+<main class="wrap docs">
+<aside aria-label="On this page">
+<strong>Documentation</strong>
+<a href="#start">Quick start</a>
+<a href="#cli">Command line</a>
+<a href="#action">GitHub Action</a>
+<a href="#registry">Registry checks</a>
+<a href="#results-guide">Reading results</a>
+<a href="#limits">Privacy &amp; limits</a>
+</aside>
+<article>
+<section id="start"><h1>Quick start</h1>
+<p>PackTrellis checks the direct dependencies inside your npm packages and suggests a publication order. You control the actual release.</p>
+<p>Start with the <a href="./#playground">browser playground</a> to try a sample or drop in your own archives. You can see a graph and download the report without an npm account.</p>
+<h3>Install the beta</h3><p>Use Node.js 22 or newer. Install the CLI from <a href="https://www.npmjs.com/package/packtrellis">npm</a>.</p>
+<pre>npm install -g packtrellis@beta
+packtrellis --help</pre>
+<h3>Plan your first release</h3>
+<p>In an empty folder, run these commands in a POSIX shell. The app imports a library called <code>lib</code> under the local alias <code>local</code>.</p>
+<pre>mkdir lib app
+echo '{"name":"lib","version":"1.0.0"}' &gt; lib/package.json
+echo '{"name":"app","version":"1.0.0","dependencies":{"local":"npm:lib@^1"}}' &gt; app/package.json
+npm pack ./lib ./app --ignore-scripts
+packtrellis --strict app-1.0.0.tgz lib-1.0.0.tgz</pre>
+<p>The first line says <code>READY lib → app</code>. Publish the library first. Check that its version is visible before releasing the app. The example commands never publish either package.</p>
+</section>
+<section id="cli"><h2>Command line</h2>
+<p>Pass the actual archives you plan to ship. Use one version per package name. Redirect JSON to a file for an automated check.</p>
+<pre>packtrellis --strict --json app-1.0.0.tgz lib-1.0.0.tgz &gt; plan.json</pre>
+<ul><li><code>order</code> lists dependencies before consumers. A cycle makes the order null.</li>
+<li><code>stages</code> groups packages that can be published together with respect to the checked dependencies.</li>
+<li><code>checks</code> shows the required name, range, alias target when applicable, and result. Check <code>cycles</code> for circular references.</li></ul>
+</section>
+<section id="action"><h2>GitHub Action</h2>
+<p>Add this step to your workflow after packing your archives. Replace the paths with your actual filenames, one per line, relative to the workspace. The <a href="https://github.com/marketplace/actions/packtrellis">Marketplace Action</a> runs on Node 24 and needs no npm login or write access.</p>
+<pre>- name: Check packed dependencies
+  id: plan
+  uses: saidi19/packtrellis@v0.1.0-beta.1
+  with:
+    files: |
+      app-1.0.0.tgz
+      lib-1.0.0.tgz
+    strict: 'true'</pre>
+<p>The Action defaults to strict mode. Check <code>steps.plan.outputs.status</code> before publishing. The other outputs are <code>rounds</code> and the JSON strings <code>order</code> and <code>stages</code>. Treat package data as data, never shell commands.</p>
+</section>
+<section id="registry"><h2>Registry checks</h2>
+<p>By default, checks are offline. To verify an external dependency, allow its actual public name. Replace <code>@example/core</code> with the target in your package. Leave the target archive out of the batch to require a match on npm.</p>
+<pre>packtrellis --strict --allow @example/core --retries 3 --delay 10 app.tgz</pre>
+<p>For an alias like <code>npm:@example/core@^2</code>, allow <code>@example/core</code>. Repeat <code>--allow</code> for more names. In the Action, put these inputs under <code>with</code>.</p>
+<pre>allow: |
+  @example/core
+  @example/icons
+retries: '3'
+delay: '10'</pre>
+<p>Retries check unresolved allowed targets again. Choose 0–10 extra rounds (default 0), waiting 0–300 seconds each time (default 10). The CLI also accepts <code>--at 2026-01-01T00:00:00Z</code> to check a fixed date without retries. Historical checks can only see versions still listed today.</p>
+</section>
+<section id="results-guide"><h2>Reading results</h2>
+<p><strong>Ready</strong> · Exit 0. The required checks passed. Follow the suggested stages and verify each publication.</p>
+<p><strong>Review</strong> · Exit 0 by default in the CLI, 2 in strict mode. A dependency is unchecked, a version is unavailable, a spec is unsupported, or there is a cycle. Add missing tarballs, check a public registry target or fix the dependency graph.</p>
+<p><strong>Blocked</strong> · Exit 1. A required dependency contains a <code>workspace:</code> reference in the packed manifest. Repack with a tool that rewrites it or set a suitable version range, then check again.</p>
+<p>Invalid input exits with code 2. A ready result cannot guarantee a successful installation or build. Run a clean consumer test before releasing.</p>
+</section>
+<section id="limits"><h2>Privacy &amp; limits</h2>
+<p>The playground processes files in a browser worker. No uploads, analytics or registry lookups. The examples fetch small sample archives from this site. Only the theme preference is saved. A downloaded report can contain private package names, so review it before sharing.</p>
+<p>Use trusted archives only. The browser accepts up to 20 .tgz files, 50 MiB compressed and 200 MiB unpacked per file, 50,000 entries per archive, 1 MiB per manifest and 1,500 direct dependencies in total. Large checks time out after 30 seconds.</p>
+<p>PackTrellis checks required direct dependencies. Development, peer, optional and bundled dependencies do not block a release. Aliases need explicit semver ranges. The CLI and Action send only allowed target names to the public npm registry. Never allow private names.</p>
+<p><a href="notices.txt">Dependency licenses</a> · <a href="font-license.txt">Geist font license</a></p></section>
+</article></main>
