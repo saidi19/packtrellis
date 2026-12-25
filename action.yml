@@ -1,0 +1,30 @@
+name: PackTrellis
+description: Check direct npm dependencies and plan the publication order of local tarballs.
+inputs:
+  files:
+    description: One workspace-relative tarball path per line
+    required: true
+  allow:
+    description: Public npm target names to query, one per line. Empty means offline.
+    default: ''
+  retries:
+    description: Extra registry checks, 0 to 10
+    default: '0'
+  delay:
+    description: Seconds between retries, 0 to 300
+    default: '10'
+  strict:
+    description: Fail on unresolved checks as well as workspace leaks
+    default: 'true'
+outputs:
+  status:
+    description: ready, review, or blocked
+  order:
+    description: JSON array in publication order or null on cycles
+  stages:
+    description: JSON array of parallel publication groups
+  rounds:
+    description: Number of registry rounds
+runs:
+  using: node24
+  main: dist/action.cjs

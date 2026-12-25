@@ -1,0 +1,29 @@
+{
+  "name": "packtrellis",
+  "private": true,
+  "version": "0.1.0-beta.1",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "yaml": "^2.9.1",
+    "semver": "^7.8.6",
+    "tar": "^8.2.1"
+  },
+  "description": "Check npm tarballs and plan dependency-first releases with a CLI and GitHub Action.",
+  "license": "MIT",
+  "repository": "github:saidi19/packtrellis",
+  "bin": {
+    "packtrellis": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "assets/packtrellis.png"
+  ]
+}

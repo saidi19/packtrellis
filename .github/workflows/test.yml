@@ -1,0 +1,49 @@
+name: Test release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npm run build && git diff --exit-code -- dist
+      - run: npm test
+      - name: Pack local fixtures
+        run: |
+          mkdir -p lib app
+          echo '{"name":"lib","version":"1.0.0"}' > lib/package.json
+          echo '{"name":"app","version":"1.0.0","dependencies":{"local":"npm:lib@^1"}}' > app/package.json
+          npm pack ./lib ./app --ignore-scripts
+      - uses: ./
+        id: plan
+        with:
+          files: |
+            app-1.0.0.tgz
+            lib-1.0.0.tgz
+      - name: Verify order
+        env:
+          ORDER: ${{ steps.plan.outputs.order }}
+        run: test "$ORDER" = '["lib","app"]'
+      - name: Install and test the CLI from its release archive
+        run: |
+          npm pack --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/consumer" --offline --no-audit --ignore-scripts ./packtrellis-0.1.0-beta.1.tgz
+          cli="$RUNNER_TEMP/consumer/node_modules/.bin/packtrellis"
+          "$cli" --strict app-1.0.0.tgz lib-1.0.0.tgz | grep -F 'READY lib → app'
+          echo '{"name":"app","version":"1.0.1","dependencies":{"lib":"workspace:*"}}' > app/package.json
+          npm pack ./app --ignore-scripts
+          status=0
+          "$cli" app-1.0.1.tgz || status=$?
+          test "$status" = 1
+      - name: Save the tested package
+        uses: actions/upload-artifact@v4
+        with:
+          name: packtrellis-cli
+          path: packtrellis-0.1.0-beta.1.tgz
+          if-no-files-found: error
+          retention-days: 7
